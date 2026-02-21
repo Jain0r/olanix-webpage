@@ -28,13 +28,13 @@ export default async function ProductosPage({ searchParams }) {
             <Link
               key={p.id}
               href={`/productos/${p.slug}`}
-              className="block overflow-hidden rounded-2xl border border-slate-300 bg-white hover:shadow-sm"
+              className="block overflow-hidden rounded-2xl hover:shadow-sm"
             >
-              <div className="h-72 bg-white overflow-hidden flex items-center justify-center">
+              <div className="h-72 overflow-hidden">
                 <img
                   src={p.images?.[0]}
                   alt={p.name}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-cover"
                 />
               </div>
 

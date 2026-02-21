@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 
 function AccordionItem({ q, a, isOpen, onToggle }) {
   return (
@@ -12,7 +13,10 @@ function AccordionItem({ q, a, isOpen, onToggle }) {
         className="w-full flex items-center justify-between gap-4 text-left"
       >
         <span className="font-semibold text-slate-800">{q}</span>
-        <span className="text-slate-400 select-none">{isOpen ? "˄" : "˅"}</span>
+        <ChevronDown
+          size={18}
+          className={`text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+        />
       </button>
 
       <div
@@ -28,7 +32,7 @@ function AccordionItem({ q, a, isOpen, onToggle }) {
 
 export default function ProductDetailClient({ product, related }) {
   const [imgIndex, setImgIndex] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
 
   const mainImg = product.images?.[imgIndex] ?? product.images?.[0];
 
@@ -37,7 +41,7 @@ export default function ProductDetailClient({ product, related }) {
       <div className="grid gap-10 md:grid-cols-2">
         {/* Izquierda: imagen grande + thumbs */}
         <div>
-          <div className="h-[420px] rounded-2xl border border-slate-300 bg-white overflow-hidden">
+          <div className="h-[420px] rounded-2xl overflow-hidden">
             {/* Placeholder visual si aún no usas next/image */}
             {/* Cuando quieras, lo cambiamos por <Image /> */}
             <img
@@ -47,7 +51,7 @@ export default function ProductDetailClient({ product, related }) {
                 />
           </div>
 
-          <div className="mt-4 flex gap-4">
+          <div className="mt-4 flex gap-4 justify-center">
             {(product.images ?? []).slice(0, 3).map((img, i) => (
                 <button
                 key={img + i}
@@ -111,13 +115,13 @@ export default function ProductDetailClient({ product, related }) {
             <Link
               key={p.id}
               href={`/productos/${p.slug}`}
-              className="block overflow-hidden rounded-2xl border border-slate-300 bg-white hover:shadow-sm"
+              className="block overflow-hidden rounded-2xl hover:shadow-sm"
             >
-              <div className="h-72 bg-white overflow-hidden flex items-center justify-center">
+              <div className="h-72 overflow-hidden">
                 <img
                     src={p.images?.[0]}
                     alt={p.name}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover"
                 />
                 </div>
 

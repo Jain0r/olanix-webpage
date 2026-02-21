@@ -56,7 +56,7 @@ export default function ProductsCarousel({ items = [] }) {
               <img
                 src={p.images?.[0] ?? "/resources/p1-main.png"}
                 alt={p.name}
-                className="h-full w-full object-contain"
+                className="h-full w-full object-cover"
               />
             </div>
 
