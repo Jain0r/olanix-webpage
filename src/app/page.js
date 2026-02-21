@@ -4,7 +4,11 @@ import { products } from "../mocks/products";
 
 export default function HomePage() {
   return (
+    
     <main>
+      <div className="p-6 bg-[#00ff00] text-black font-bold">
+        TEST TAILWIND
+      </div>
       {/* 1) HERO (alineado a la derecha) */}
       <section className="w-full bg-slate-900 text-white">
         <div className="mx-auto max-w-6xl px-6 py-24">
@@ -140,7 +144,7 @@ export default function HomePage() {
 
 
     
-      {/* 4) PRODUCTOS (cards placeholder) */}
+      {/* 4) PRODUCTOS (carrusel) */}
       <section className="w-full bg-slate-50">
         <div className="mx-auto max-w-6xl px-6 pb-24">
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900">
@@ -151,19 +155,8 @@ export default function HomePage() {
             Modelos diseñados para una instalación rápida, limpia y sin perforaciones.
           </p>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="overflow-hidden rounded-2xl border border-slate-300 bg-white"
-              >
-                {/* “imagen” placeholder */}
-                <div className="h-72 bg-white" />
-
-                {/* franja roja inferior */}
-                <div className="h-16 bg-red-600" />
-              </div>
-            ))}
+          <div className="mt-12">
+            <ProductsCarousel items={products.slice(0, 5)} />
           </div>
         </div>
       </section>

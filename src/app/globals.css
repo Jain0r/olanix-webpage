@@ -8,6 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* ✅ AGREGA ESTO */
+  --color-brand-red: #DC2626;
+  --color-brand-dark: #0F172A;
+  --color-brand-light: #F8FAFC;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
