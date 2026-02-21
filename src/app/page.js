@@ -1,26 +1,23 @@
 import Link from "next/link";
 import ProductsCarousel from "../components/ProductCarousel";
 import { products } from "../mocks/products";
+import { BadgeCheck, MapPin, HandshakeIcon } from "lucide-react";
 
 export default function HomePage() {
   return (
     
     <main>
-      <div className="p-6 bg-[#00ff00] text-black font-bold">
-        TEST TAILWIND
-      </div>
       {/* 1) HERO (alineado a la derecha) */}
-      <section className="w-full bg-slate-900 text-white">
+      <section className="w-full text-white" style={{ background: "linear-gradient(135deg, #1D2E48, #2E486F)" }}>
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <div className="flex justify-end">
-            <div className="max-w-xl text-right">
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
-                Acceso limpio, rápido <br /> y sin perforaciones
+          <div className="flex justify-start md:justify-end">
+            <div className="max-w-xl text-left">
+              <h1 className="text-4xl md:text-5xl font-bold leading-tight font-[var(--font-exo)]">
+                Acceso limpio, rápido <br /> y sin perforaciones.
               </h1>
 
               <p className="mt-5 text-slate-200">
-                Diseñadas para una instalación rápida gracias a su sistema adhesivo,
-                sin perforaciones.
+                Diseñadas para una instalación rápida gracias <br />a su sistema adhesivo, sin perforaciones.
               </p>
 
               <div className="mt-10">
@@ -108,31 +105,28 @@ export default function HomePage() {
           <div className="mt-14 grid gap-10 md:grid-cols-3">
             {[
               {
+                icon: <BadgeCheck size={28} strokeWidth={1.5} className="text-slate-700" />,
                 title: "CALIDAD",
-                desc:
-                  "Diseñamos y distribuimos soluciones funcionales y duraderas, cuidando cada detalle para garantizar un producto confiable desde la instalación hasta el uso diario.",
+                desc: "Diseñamos y distribuimos soluciones funcionales y duraderas, cuidando cada detalle para garantizar un producto confiable desde la instalación hasta el uso diario.",
               },
               {
+                icon: <MapPin size={28} strokeWidth={1.5} className="text-slate-700" />,
                 title: "DISPONIBILIDAD",
-                desc:
-                  "Contamos con más de 100 puntos de distribución y presencia en más de 23 regiones del país, asegurando acceso rápido y constante a nuestros productos.",
+                desc: "Contamos con más de 100 puntos de distribución y presencia en más de 23 regiones del país, asegurando acceso rápido y constante a nuestros productos.",
               },
               {
+                icon: <HandshakeIcon size={28} strokeWidth={1.5} className="text-slate-700" />,
                 title: "CONFIANZA",
-                desc:
-                  "Nueve años en el mercado respaldan nuestro compromiso con clientes, distribuidores y profesionales a nivel nacional.",
+                desc: "Nueve años en el mercado respaldan nuestro compromiso con clientes, distribuidores y profesionales a nivel nacional.",
               },
             ].map((x) => (
               <div key={x.title}>
-                {/* icon placeholder */}
-                <div className="h-12 w-12 rounded-xl bg-slate-200 flex items-center justify-center text-slate-700 font-bold">
-                  •
+                <div className="h-16 w-16 rounded-xl bg-blue-100 flex items-center justify-center">
+                  {x.icon}
                 </div>
-
                 <h3 className="mt-6 text-xl font-extrabold tracking-wide text-slate-900">
                   {x.title}
                 </h3>
-
                 <p className="mt-3 text-sm leading-6 text-slate-600">
                   {x.desc}
                 </p>
